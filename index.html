@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>لحم بعجين الموصل القديمة | عمّان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;500;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════ VARIABLES ═══════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c9922a;
+  --gold2:#e8b84b;
+  --gold3:#f5d78e;
+  --brick:#8b2500;
+  --brick2:#a93200;
+  --dark:#0f0800;
+  --dark2:#1a0e00;
+  --dark3:#251200;
+  --cream:#f5ecd7;
+  --cream2:#ede0c4;
+  --text:#1a0800;
+  --white:#fff8ee;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--dark);
+  color:var(--cream);
+  direction:rtl;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--dark2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ══════════════ CANVAS BACKGROUND ══════════════ */
+#bgCanvas{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:0;opacity:0.18;
+}
+
+/* ══════════════ ARABIC PATTERN OVERLAY ══════════════ */
+.pattern-overlay{
+  position:fixed;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(201,146,42,0.03) 20px,rgba(201,146,42,0.03) 21px),
+    repeating-linear-gradient(-45deg,transparent,transparent 20px,rgba(201,146,42,0.03) 20px,rgba(201,146,42,0.03) 21px);
+  pointer-events:none;z-index:0;
+}
+
+/* ══════════════ NAVBAR ══════════════ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:65px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;
+  transition:all 0.4s;
+  border-bottom:1px solid transparent;
+}
+.navbar.scrolled{
+  background:rgba(10,5,0,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,146,42,0.3);
+  box-shadow:0 4px 30px rgba(201,146,42,0.1);
+}
+.nav-logo{display:flex;align-items:center;gap:0.6rem;text-decoration:none}
+.nav-logo-img{
+  width:42px;height:42px;border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
+  box-shadow:0 0 12px rgba(201,146,42,0.5);
+}
+.nav-logo-text{
+  font-family:'Amiri',serif;
+  font-size:1.1rem;color:var(--gold2);font-weight:700;
+  text-shadow:0 0 10px rgba(201,146,42,0.5);
+}
+.nav-links{display:flex;gap:0.1rem;list-style:none}
+.nav-links a{
+  color:rgba(245,236,215,0.85);text-decoration:none;
+  font-weight:600;padding:0.4rem 0.8rem;border-radius:6px;
+  transition:0.2s;font-size:0.82rem;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:2px;right:50%;left:50%;
+  height:1px;background:var(--gold);transition:0.25s;
+}
+.nav-links a:hover{color:var(--gold2)}
+.nav-links a:hover::after{right:8px;left:8px}
+.nav-cta{
+  background:linear-gradient(135deg,var(--brick),var(--gold)) !important;
+  color:white !important;
+  padding:0.4rem 1rem !important;border-radius:30px !important;
+  box-shadow:0 3px 12px rgba(139,37,0,0.4) !important;
+}
+.nav-cta::after{display:none !important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:24px;height:2px;background:var(--gold);border-radius:2px;transition:0.3s}
+.mobile-menu{
+  display:none;position:fixed;
+  inset:65px 0 0 0;
+  background:rgba(10,5,0,0.98);
+  z-index:999;flex-direction:column;
+  align-items:center;justify-content:center;gap:2rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  color:var(--cream);text-decoration:none;
+  font-size:1.3rem;font-weight:600;
+  transition:0.2s;
+}
+.mobile-menu a:hover{color:var(--gold2)}
+
+/* ══════════════ HERO ══════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%,rgba(139,37,0,0.25) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%,rgba(201,146,42,0.12) 0%,transparent 60%),
+    linear-gradient(160deg,#0f0800 0%,#1a0e00 50%,#0d0600 100%);
+}
+/* Animated lanterns */
+.lantern{
+  position:absolute;
+  animation:swingLantern 4s ease-in-out infinite;
+  transform-origin:top center;
+  z-index:1;
+}
+.lantern:nth-child(1){top:-10px;left:8%;animation-delay:0s}
+.lantern:nth-child(2){top:-10px;right:8%;animation-delay:1.5s}
+.lantern:nth-child(3){top:-10px;left:22%;animation-delay:0.8s}
+.lantern:nth-child(4){top:-10px;right:22%;animation-delay:2.2s}
+@keyframes swingLantern{
+  0%,100%{transform:rotate(-8deg)}
+  50%{transform:rotate(8deg)}
+}
+.lantern-body{
+  width:18px;height:30px;
+  background:linear-gradient(180deg,rgba(232,184,75,0.9),rgba(201,146,42,0.6));
+  border-radius:40% 40% 60% 60%;
+  box-shadow:0 0 20px rgba(232,184,75,0.8),0 0 40px rgba(232,184,75,0.4),0 0 60px rgba(232,184,75,0.2);
+  animation:flicker 2s ease-in-out infinite;
+}
+.lantern-string{
+  width:1px;height:40px;
+  background:rgba(201,146,42,0.5);
+  margin:0 auto;
+}
+@keyframes flicker{
+  0%,100%{opacity:1;box-shadow:0 0 20px rgba(232,184,75,0.8),0 0 40px rgba(232,184,75,0.4)}
+  25%{opacity:0.8;box-shadow:0 0 15px rgba(232,184,75,0.6),0 0 30px rgba(232,184,75,0.3)}
+  75%{opacity:0.95;box-shadow:0 0 25px rgba(232,184,75,0.9),0 0 50px rgba(232,184,75,0.5)}
+}
+/* Geometric Islamic star rings */
+.star-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(201,146,42,0.15);
+  animation:rotateStar 30s linear infinite;
+}
+.star-ring:nth-child(1){width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.star-ring:nth-child(2){width:600px;height:600px;animation-duration:45s;animation-direction:reverse}
+.star-ring:nth-child(3){width:800px;height:800px;animation-duration:60s}
+@keyframes rotateStar{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+/* Floating particles */
+.particles-container{position:absolute;inset:0;overflow:hidden;z-index:1}
+.particle{
+  position:absolute;
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  opacity:0;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:0.5}
+  100%{transform:translateY(-20px) scale(1);opacity:0}
+}
+/* Ornamental divider SVG */
+.ornament{
+  display:block;
+  width:100%;max-width:320px;
+  margin:0.8rem auto;
+  opacity:0.7;
+}
+.hero-content{
+  position:relative;z-index:5;
+  text-align:center;padding:2rem 1rem;
+  animation:fadeUp 1.4s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(139,37,0,0.3);
+  border:1px solid rgba(201,146,42,0.4);
+  color:var(--gold2);
+  padding:0.35rem 1.2rem;border-radius:30px;
+  margin-bottom:1.5rem;font-size:0.75rem;font-weight:600;
+  letter-spacing:0.05em;
+}
+.hero-logo-wrap{
+  position:relative;width:110px;height:110px;margin:0 auto 1.5rem;
+}
+.hero-logo-ring{
+  position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid var(--gold);
+  animation:spinRing 8s linear infinite;
+  border-top-color:transparent;border-left-color:transparent;
+}
+.hero-logo-ring2{
+  position:absolute;inset:-16px;border-radius:50%;
+  border:1px solid rgba(201,146,42,0.4);
+  animation:spinRing 12s linear infinite reverse;
+  border-bottom-color:transparent;
+}
+@keyframes spinRing{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.hero-logo-img{
+  width:110px;height:110px;border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--gold);
+  box-shadow:0 0 30px rgba(201,146,42,0.5),0 0 60px rgba(139,37,0,0.3);
+}
+.hero-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(2rem,8vw,3.8rem);
+  color:var(--white);
+  text-shadow:0 0 40px rgba(201,146,42,0.4),0 4px 30px rgba(0,0,0,0.8);
+  line-height:1.2;margin-bottom:0.3rem;
+}
+.hero-title .highlight{
+  color:var(--gold2);
+  text-shadow:0 0 30px rgba(232,184,75,0.8),0 0 60px rgba(201,146,42,0.5);
+  animation:glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{text-shadow:0 0 30px rgba(232,184,75,0.8),0 0 60px rgba(201,146,42,0.5)}
+  50%{text-shadow:0 0 50px rgba(232,184,75,1),0 0 90px rgba(201,146,42,0.8)}
+}
+.hero-subtitle{
+  font-family:'Amiri',serif;
+  font-size:clamp(1rem,3vw,1.4rem);
+  color:var(--gold3);
+  opacity:0.85;margin-bottom:1.5rem;
+}
+.hero-tagline{
+  color:rgba(245,236,215,0.7);
+  max-width:480px;margin:0 auto 2rem;
+  line-height:1.7;font-size:0.9rem;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg,var(--brick) 0%,var(--gold) 100%);
+  color:white;padding:0.75rem 1.6rem;
+  border-radius:50px;font-weight:700;
+  text-decoration:none;display:inline-flex;
+  align-items:center;gap:0.4rem;
+  transition:0.3s;
+  box-shadow:0 6px 25px rgba(139,37,0,0.5),0 2px 8px rgba(201,146,42,0.3);
+  font-size:0.9rem;position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+  opacity:0;transition:0.3s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(139,37,0,0.7)}
+.btn-primary:hover::before{opacity:1}
+.btn-outline{
+  background:transparent;
+  border:1.5px solid rgba(201,146,42,0.6);
+  color:var(--gold2);
+  padding:0.75rem 1.6rem;border-radius:50px;
+  font-weight:600;text-decoration:none;
+  transition:0.3s;font-size:0.9rem;
+}
+.btn-outline:hover{border-color:var(--gold2);background:rgba(201,146,42,0.1);transform:translateY(-3px)}
+
+/* ══════════════ SCROLL INDICATOR ══════════════ */
+.scroll-indicator{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:5;display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+}
+.scroll-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  animation:scrollBounce 1.5s ease-in-out infinite;
+}
+.scroll-dot:nth-child(2){animation-delay:0.2s}
+.scroll-dot:nth-child(3){animation-delay:0.4s}
+@keyframes scrollBounce{0%,100%{opacity:0.3;transform:scale(0.8)}50%{opacity:1;transform:scale(1.2)}}
+
+/* ══════════════ SECTIONS SHARED ══════════════ */
+.section{padding:5rem 0;position:relative;z-index:2}
+.container{max-width:960px;margin:0 auto;padding:0 1.2rem}
+.section-label{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  color:var(--gold2);font-size:0.68rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.8rem;
+}
+.section-label::before,.section-label::after{
+  content:'❖';font-size:0.5rem;opacity:0.7;
+}
+.section-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.8rem,5vw,2.6rem);
+  color:var(--cream);margin-bottom:0.5rem;
+  text-shadow:0 2px 20px rgba(201,146,42,0.2);
+}
+.section-title span{color:var(--gold2)}
+.ornament-line{
+  display:flex;align-items:center;gap:0.8rem;
+  margin:1rem 0 2rem;
+}
+.ornament-line::before,.ornament-line::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.ornament-line-icon{color:var(--gold);font-size:1rem}
+
+/* ══════════════ ABOUT ══════════════ */
+.about{background:linear-gradient(180deg,var(--dark) 0%,var(--dark2) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center}
+.about-emblem-wrap{position:relative;width:200px;height:200px;margin:0 auto}
+.about-emblem-glow{
+  position:absolute;inset:-20px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,146,42,0.2),transparent 70%);
+  animation:breathe 4s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.1);opacity:1}}
+.about-emblem{
+  width:200px;height:200px;border-radius:50%;
+  overflow:hidden;
+  border:3px solid var(--gold);
+  box-shadow:0 0 0 8px rgba(201,146,42,0.12),0 0 40px rgba(201,146,42,0.3);
+  position:relative;z-index:1;
+}
+.about-emblem img{width:100%;height:100%;object-fit:cover}
+.about-text{}
+.about-desc{
+  color:rgba(245,236,215,0.75);
+  line-height:1.85;font-size:0.92rem;margin-bottom:1.5rem;
+}
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+}
+.stat-card{
+  background:rgba(201,146,42,0.06);
+  border:1px solid rgba(201,146,42,0.2);
+  border-radius:16px;padding:1.2rem 0.5rem;text-align:center;
+  position:relative;overflow:hidden;
+  transition:0.3s;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.stat-card:hover{background:rgba(201,146,42,0.1);transform:translateY(-3px)}
+.stat-num{font-size:1.7rem;color:var(--gold2);font-weight:700;display:block}
+.stat-lbl{color:rgba(245,236,215,0.5);font-size:0.7rem}
+
+/* ══════════════ FEATURES ══════════════ */
+.features{background:var(--dark2)}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2rem}
+.feature-card{
+  background:rgba(201,146,42,0.05);
+  border:1px solid rgba(201,146,42,0.18);
+  border-radius:20px;padding:1.5rem 1rem;
+  text-align:center;transition:0.3s;
+  position:relative;overflow:hidden;
+}
+.feature-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(201,146,42,0.08),transparent 70%);
+  opacity:0;transition:0.3s;
+}
+.feature-card:hover::after{opacity:1}
+.feature-card:hover{
+  border-color:rgba(201,146,42,0.45);
+  transform:translateY(-4px);
+  box-shadow:0 12px 35px rgba(201,146,42,0.1);
+}
+.feature-icon{
+  width:58px;height:58px;
+  background:rgba(201,146,42,0.12);
+  border:1px solid rgba(201,146,42,0.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin:0 auto 0.8rem;
+  box-shadow:0 0 20px rgba(201,146,42,0.15);
+}
+.feature-title{font-weight:700;font-size:0.95rem;color:var(--cream);margin-bottom:0.3rem}
+.feature-text{font-size:0.78rem;color:rgba(245,236,215,0.55);line-height:1.4}
+
+/* ══════════════ MENU SECTION ══════════════ */
+.menu-section{background:linear-gradient(180deg,var(--dark2) 0%,var(--dark3) 100%)}
+.menu-header{text-align:center;margin-bottom:2.5rem}
+/* Tabs */
+.menu-tabs{
+  display:flex;flex-wrap:wrap;gap:0.5rem;
+  justify-content:center;margin-bottom:2rem;
+}
+.tab-btn{
+  background:rgba(201,146,42,0.07);
+  border:1px solid rgba(201,146,42,0.25);
+  color:rgba(245,236,215,0.8);
+  padding:0.45rem 1rem;border-radius:30px;
+  cursor:pointer;font-weight:600;transition:0.25s;
+  font-size:0.78rem;font-family:'Cairo',sans-serif;
+  position:relative;overflow:hidden;
+}
+.tab-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--brick),var(--gold));
+  opacity:0;transition:0.25s;
+}
+.tab-btn span{position:relative;z-index:1}
+.tab-btn.active,.tab-btn:hover{
+  color:white;border-color:var(--gold);
+  box-shadow:0 4px 15px rgba(201,146,42,0.25);
+}
+.tab-btn.active::before,.tab-btn:hover::before{opacity:1}
+/* Panel */
+.menu-panel{display:none;animation:panelIn 0.4s ease}
+.menu-panel.active{display:block}
+@keyframes panelIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.menu-cat-title{
+  font-family:'Amiri',serif;font-size:1.25rem;
+  color:var(--gold2);
+  display:flex;align-items:center;gap:0.6rem;
+  margin:2rem 0 1rem;
+  padding-bottom:0.5rem;
+  border-bottom:1px solid rgba(201,146,42,0.25);
+}
+.menu-cat-title::before{
+  content:'';width:4px;height:1.4rem;
+  background:linear-gradient(180deg,var(--brick),var(--gold));
+  border-radius:2px;
+}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:0.7rem}
+.menu-item{
+  background:rgba(201,146,42,0.05);
+  border:1px solid rgba(201,146,42,0.12);
+  border-radius:14px;padding:0.85rem 1rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:0.25s;
+  position:relative;overflow:hidden;
+}
+.menu-item::before{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--brick),var(--gold));
+  transform:scaleY(0);transition:0.25s;
+}
+.menu-item:hover{
+  background:rgba(201,146,42,0.12);
+  border-color:rgba(201,146,42,0.35);
+  transform:translateX(-4px);
+}
+.menu-item:hover::before{transform:scaleY(1)}
+.menu-item-name{
+  font-weight:700;color:var(--cream);
+  font-size:0.9rem;margin-bottom:0.15rem;
+}
+.menu-item-desc{
+  font-size:0.7rem;
+  color:rgba(245,236,215,0.5);
+  line-height:1.35;
+}
+.price-group{text-align:left;white-space:nowrap;min-width:80px}
+.price-row{
+  display:flex;align-items:center;gap:0.3rem;
+  justify-content:flex-end;
+}
+.price-label{font-size:0.6rem;color:rgba(245,236,215,0.4)}
+.price-value{
+  font-weight:700;color:var(--gold2);
+  font-size:0.88rem;
+}
+.price-currency{font-size:0.62rem;color:rgba(245,236,215,0.45)}
+.tax-note{
+  text-align:center;margin-top:2.5rem;
+  color:rgba(245,236,215,0.35);font-size:0.7rem;
+  border-top:1px solid rgba(201,146,42,0.12);
+  padding-top:1rem;
+}
+
+/* ══════════════ TESTIMONIALS ══════════════ */
+.testimonials{background:var(--dark)}
+.testimonials-grid{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2rem}
+.testimonial-card{
+  background:rgba(201,146,42,0.04);
+  border:1px solid rgba(201,146,42,0.18);
+  border-radius:20px;padding:1.5rem;
+  position:relative;overflow:hidden;
+  transition:0.3s;
+}
+.testimonial-card:hover{
+  background:rgba(201,146,42,0.08);
+  border-color:rgba(201,146,42,0.35);
+}
+.testimonial-card::before{
+  content:'"';
+  position:absolute;top:-0.5rem;right:1rem;
+  font-size:5rem;color:rgba(201,146,42,0.08);
+  font-family:serif;line-height:1;
+  pointer-events:none;
+}
+.stars{color:var(--gold2);margin-bottom:0.5rem;font-size:0.85rem;letter-spacing:2px}
+.testimonial-text{
+  font-size:0.85rem;line-height:1.6;
+  color:rgba(245,236,215,0.75);margin-bottom:1rem;
+}
+.testimonial-author{
+  font-weight:700;font-size:0.85rem;color:var(--gold3);
+}
+
+/* ══════════════ CONTACT ══════════════ */
+.contact{background:linear-gradient(180deg,var(--dark) 0%,var(--dark2) 100%)}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:2.5rem}
+.contact-desc{color:rgba(245,236,215,0.65);font-size:0.88rem;margin-bottom:1.5rem;line-height:1.7}
+.contact-items{display:flex;flex-direction:column;gap:0.8rem;margin-bottom:2rem}
+.contact-item{
+  display:flex;align-items:center;gap:0.9rem;
+  background:rgba(201,146,42,0.06);
+  border:1px solid rgba(201,146,42,0.18);
+  border-radius:14px;padding:0.9rem 1rem;
+  text-decoration:none;transition:0.25s;
+}
+.contact-item:hover{
+  background:rgba(201,146,42,0.12);
+  border-color:rgba(201,146,42,0.4);
+  transform:translateX(-3px);
+}
+.contact-icon{
+  width:42px;height:42px;
+  background:rgba(139,37,0,0.3);
+  border:1px solid rgba(201,146,42,0.3);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.contact-lbl{font-size:0.63rem;color:rgba(245,236,215,0.45)}
+.contact-val{color:var(--cream);font-weight:600;font-size:0.88rem}
+.map-wrap{
+  border-radius:20px;overflow:hidden;
+  height:240px;
+  border:2px solid rgba(201,146,42,0.3);
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+.map-wrap iframe{width:100%;height:100%;border:0}
+.social-links{display:flex;gap:0.8rem;flex-wrap:wrap}
+.social-btn{
+  background:rgba(201,146,42,0.08);
+  border:1px solid rgba(201,146,42,0.25);
+  padding:0.5rem 1.1rem;border-radius:30px;
+  color:var(--gold2);text-decoration:none;
+  font-weight:600;transition:0.25s;
+  display:inline-flex;align-items:center;gap:0.4rem;font-size:0.8rem;
+}
+.social-btn:hover{
+  background:linear-gradient(135deg,var(--brick),var(--gold));
+  color:white;border-color:transparent;
+  transform:translateY(-2px);
+}
+
+/* ══════════════ FOOTER ══════════════ */
+footer{
+  background:#080400;
+  text-align:center;padding:2rem 1rem;
+  border-top:1px solid rgba(201,146,42,0.2);
+  position:relative;z-index:2;
+}
+.footer-logo{
+  font-family:'Amiri',serif;font-size:1.5rem;
+  color:var(--gold2);margin-bottom:0.5rem;
+  text-shadow:0 0 20px rgba(201,146,42,0.5);
+}
+footer p{color:rgba(245,236,215,0.35);font-size:0.72rem;margin-top:0.3rem}
+
+/* ══════════════ BACK TO TOP ══════════════ */
+.back-top{
+  position:fixed;bottom:1.5rem;left:1.5rem;
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--brick),var(--gold));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:white;cursor:pointer;opacity:0;
+  transition:0.3s;border:none;z-index:100;
+  font-size:1.1rem;
+  box-shadow:0 4px 20px rgba(139,37,0,0.4);
+  pointer-events:none;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:scale(1.1)}
+
+/* ══════════════ REVEAL ANIMATION ══════════════ */
+.reveal{opacity:0;transform:translateY(25px);transition:0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ══════════════ FIRE EFFECT (top of menu) ══════════════ */
+.fire-line{
+  display:flex;justify-content:center;gap:2px;
+  margin-bottom:2rem;
+}
+.fire-dot{
+  width:3px;height:20px;border-radius:50px;
+  background:linear-gradient(180deg,transparent,var(--gold2),var(--brick));
+  animation:fireDance 0.8s ease-in-out infinite;
+  transform-origin:bottom;
+}
+.fire-dot:nth-child(even){animation-delay:0.2s;height:14px}
+.fire-dot:nth-child(3n){animation-delay:0.4s;height:24px}
+@keyframes fireDance{
+  0%,100%{transform:scaleY(0.7) skewX(-5deg);opacity:0.7}
+  50%{transform:scaleY(1.1) skewX(5deg);opacity:1}
+}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media(max-width:700px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .features-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:700px){
+  .about-grid{grid-template-columns:220px 1fr}
+  .testimonials-grid{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .features-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px){
+  .about-grid{grid-template-columns:240px 1fr}
+}
+
+/* ══════════════ ISLAMIC GEOMETRIC CORNER DECO ══════════════ */
+.geo-corner{
+  position:absolute;
+  width:80px;height:80px;
+  opacity:0.12;
+  pointer-events:none;
+}
+.geo-corner.tl{top:0;right:0}
+.geo-corner.br{bottom:0;left:0;transform:rotate(180deg)}
+</style>
+</head>
+<body>
+
+<!-- Animated canvas background -->
+<canvas id="bgCanvas"></canvas>
+<div class="pattern-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="https://i.postimg.cc/cdqS3vgX/307086991-190372863450620-4157797901314633544-n.jpg" class="nav-logo-img" alt="الموصل" onerror="this.style.background='#c9922a';this.src=''">
+    <span class="nav-logo-text">الموصل القديمة</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">عن المطعم</a></li>
+    <li><a href="#menu">المنيو</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+    <li><a href="tel:0786661077" class="nav-cta">📞 اطلب الآن</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">عن المطعم</a>
+  <a href="#menu" onclick="closeMobile()">المنيو</a>
+  <a href="#testimonials" onclick="closeMobile()">آراء العملاء</a>
+  <a href="#contact" onclick="closeMobile()">تواصل معنا</a>
+  <a href="tel:0786661077" style="color:var(--gold2)">📞 0786661077</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Lanterns -->
+  <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"></div></div>
+  <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"></div></div>
+  <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"></div></div>
+  <div class="lantern"><div class="lantern-string"></div><div class="lantern-body"></div></div>
+
+  <!-- Star rings -->
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+    <div class="star-ring"></div>
+    <div class="star-ring"></div>
+    <div class="star-ring"></div>
+  </div>
+
+  <!-- Particles -->
+  <div class="particles-container" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🏛️ عمّان · دوار الواحة 🏛️</div>
+    <div class="hero-logo-wrap">
+      <div class="hero-logo-ring"></div>
+      <div class="hero-logo-ring2"></div>
+      <img class="hero-logo-img"
+        src="https://i.postimg.cc/cdqS3vgX/307086991-190372863450620-4157797901314633544-n.jpg"
+        alt="لحم بعجين الموصل"
+        onerror="this.style.background='#c9922a'">
+    </div>
+    <h1 class="hero-title">لحم بعجين<br><span class="highlight">الموصل القديمة</span></h1>
+    <p class="hero-subtitle">طعم الموصل الأصيل في قلب عمّان</p>
+    <svg class="ornament" viewBox="0 0 320 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="12" x2="130" y2="12" stroke="url(#g1)" stroke-width="1"/>
+      <path d="M148 12 L155 4 L162 12 L155 20 Z" fill="#c9922a" opacity="0.6"/>
+      <path d="M158 12 L165 4 L172 12 L165 20 Z" fill="#c9922a" opacity="0.4"/>
+      <circle cx="160" cy="12" r="3" fill="#e8b84b"/>
+      <path d="M148 12 L141 4 L134 12 L141 20 Z" fill="#c9922a" opacity="0.4"/>
+      <line x1="190" y1="12" x2="320" y2="12" stroke="url(#g2)" stroke-width="1"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="130" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#c9922a" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#c9922a" stop-opacity="0.7"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="130" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#c9922a" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#c9922a" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="hero-tagline">
+      من أعماق الموصل العريقة، وصفات متوارثة عبر الأجيال<br>
+      نُقدّم لكم أشهى لحم بعجين وأكلات عراقية أصيلة بنكهة لا تُنسى
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">🍽️ تصفّح المنيو</a>
+      <a href="#contact" class="btn-outline">📍 موقعنا</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-dot"></div>
+    <div class="scroll-dot"></div>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="about-emblem-wrap">
+          <div class="about-emblem-glow"></div>
+          <div class="about-emblem">
+            <img src="https://i.postimg.cc/cdqS3vgX/307086991-190372863450620-4157797901314633544-n.jpg"
+              alt="الموصل" onerror="this.style.background='linear-gradient(135deg,#8b2500,#c9922a)'">
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">من نحن</div>
+        <h2 class="section-title">إرث <span>الموصل</span> العريق</h2>
+        <div class="ornament-line"><div class="ornament-line-icon">❧</div></div>
+        <p class="about-desc">
+          مطعم لحم بعجين الموصل القديمة — قصة بدأت من المطبخ الموصلي الأصيل، حيث تتشابك روائح البهارات العراقية الفريدة مع نكهة العجين المخبوز على الطريقة التقليدية. نُقدّم لكم تجربة طعام تنقلكم إلى قلب الموصل التاريخية بكل حنينها وأصالتها.
+        </p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-num">+20</span>
+            <span class="stat-lbl">صنفاً أصيلاً</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">⭐ 4.9</span>
+            <span class="stat-lbl">تقييم العملاء</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">يومي</span>
+            <span class="stat-lbl">طازج كل يوم</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="section features">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label">لماذا نحن</div>
+      <h2 class="section-title">ما يُميّز <span>الموصل القديمة</span></h2>
+      <div class="ornament-line"><div class="ornament-line-icon">❧</div></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔥</div>
+        <div class="feature-title">فرن الحطب التقليدي</div>
+        <p class="feature-text">العجين يُخبز بطريقة الأجداد على فرن حطب</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-title">بهارات موصلية</div>
+        <p class="feature-text">خلطة بهارات سرية تُنقل عبر الأجيال</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏺</div>
+        <div class="feature-title">وصفات أصيلة</div>
+        <p class="feature-text">من قلب الموصل التاريخية مباشرةً إلى طبقك</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🚗</div>
+        <div class="feature-title">توصيل مجاني</div>
+        <p class="feature-text">توصيل من المطعم أو عبر تطبيقات الطلب</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MENU ══ -->
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <div class="section-label" style="justify-content:center">قائمة الطعام</div>
+      <h2 class="section-title" style="text-align:center"><span>Menu</span> | المنيو</h2>
+      <div class="ornament-line"><div class="ornament-line-icon">❧</div></div>
+      <!-- Fire effect -->
+      <div class="fire-line">
+        <div class="fire-dot"></div><div class="fire-dot"></div><div class="fire-dot"></div>
+        <div class="fire-dot"></div><div class="fire-dot"></div><div class="fire-dot"></div>
+        <div class="fire-dot"></div><div class="fire-dot"></div><div class="fire-dot"></div>
+        <div class="fire-dot"></div><div class="fire-dot"></div><div class="fire-dot"></div>
+        <div class="fire-dot"></div><div class="fire-dot"></div><div class="fire-dot"></div>
+        <div class="fire-dot"></div><div class="fire-dot"></div><div class="fire-dot"></div>
+        <div class="fire-dot"></div><div class="fire-dot"></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="menu-tabs" id="menuTabs">
+      <button class="tab-btn active" data-tab="baajeen"><span>🥙 لحم بعجين</span></button>
+      <button class="tab-btn" data-tab="soups"><span>🍲 الشوربات</span></button>
+      <button class="tab-btn" data-tab="salads"><span>🥗 السلطات</span></button>
+      <button class="tab-btn" data-tab="sides"><span>🍟 المقبلات</span></button>
+      <button class="tab-btn" data-tab="sandwiches"><span>🥪 الساندويشات</span></button>
+      <button class="tab-btn" data-tab="pizza"><span>🍕 البيتزا</span></button>
+      <button class="tab-btn" data-tab="sweets"><span>🍮 الحلويات</span></button>
+      <button class="tab-btn" data-tab="drinks"><span>🥤 المشروبات</span></button>
+    </div>
+
+    <!-- Panel: لحم بعجين -->
+    <div class="menu-panel active" id="tab-baajeen">
+      <div class="menu-cat-title">لحم بعجين الموصلي</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">لحم بعجين سادة</div>
+            <div class="menu-item-desc">العجينة الأصيلة باللحم الموصلي والبهارات</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">عادي</span><span class="price-value">1.50</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">ديل</span><span class="price-value">2.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">لحم بعجين جبنة</div>
+            <div class="menu-item-desc">مع إضافة الجبنة الطازجة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">عادي</span><span class="price-value">1.75</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">ديل</span><span class="price-value">3.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">لحم بعجين بيض</div>
+            <div class="menu-item-desc">مع البيض المضروب فوق اللحم</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">عادي</span><span class="price-value">1.75</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">ديل</span><span class="price-value">2.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">لحم بعجين جبنة وبيض</div>
+            <div class="menu-item-desc">الجبنة والبيض معاً فوق اللحم</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">عادي</span><span class="price-value">2.00</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">ديل</span><span class="price-value">3.25</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">لحم بعجين تركي</div>
+            <div class="menu-item-desc">بالأسلوب التركي الموصلي مع الخضار</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">3.25</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">لحم بالفخارة</div>
+            <div class="menu-item-desc">لحم طري مطهو بالفخار بالبهارات الموصلية</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">3.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">رز بريانيّ</div>
+            <div class="menu-item-desc">أرز بسمتي بالبهارات العراقية والمكسرات</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">3.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">أصابع بورك لحمة / جبنة</div>
+            <div class="menu-item-desc">بورك مقلي بالحشوة العراقية</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">2.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: شوربات -->
+    <div class="menu-panel" id="tab-soups">
+      <div class="menu-cat-title">الشوربات</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">سوب</div>
+            <div class="menu-item-desc">شوربة يومية طازجة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">1.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">شوربة عدس</div>
+            <div class="menu-item-desc">شوربة العدس الناعمة بالكمون</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">صغير</span><span class="price-value">0.50</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">كبير</span><span class="price-value">1.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">شوربة عدس بالأشاب</div>
+            <div class="menu-item-desc">شوربة عدس بالأعشاب الموصلية</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">صغير</span><span class="price-value">0.50</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">كبير</span><span class="price-value">1.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: سلطات -->
+    <div class="menu-panel" id="tab-salads">
+      <div class="menu-cat-title">السلطات الباردة</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">فتوش</div>
+            <div class="menu-item-desc">خضار طازجة مع الخبز المحمص وصوص الرمان</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">تبولة</div>
+            <div class="menu-item-desc">بقدونس وبرغل وبندورة وليمون</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">سلطة مدينة</div>
+            <div class="menu-item-desc">خضار مشكلة مع زيت الزيتون والليمون</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">مخل وعمية</div>
+            <div class="menu-item-desc">مخللات وزيتون موصلي</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">ورق عنب</div>
+            <div class="menu-item-desc">ورق عنب محشو بالأرز واللحم</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">بارد</span><span class="price-value">1.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">دولمة</div>
+            <div class="menu-item-desc">دولمة عراقية أصيلة بالخضار المحشوة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">5.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: مقبلات وأطباق جانبية -->
+    <div class="menu-panel" id="tab-sides">
+      <div class="menu-cat-title">المقبلات والأطباق الجانبية</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بطاطا (فرايز)</div>
+            <div class="menu-item-desc">بطاطا مقلية مقرمشة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.80</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">سرفيس</div>
+            <div class="menu-item-desc">خيار وطماطم وخضار مقطعة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.80</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">كبة الرز المقلية — لحمة / جبنة</div>
+            <div class="menu-item-desc">كبة موصلية أصيلة محشوة باللحم أو الجبنة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">2.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">كبة سراي</div>
+            <div class="menu-item-desc">كبة موصلية بالصلصة الحمراء</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">3.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">كبة الموصل المشوية</div>
+            <div class="menu-item-desc">كبة مشوية بالطريقة الموصلية الأصيلة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">4.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">عرايس</div>
+            <div class="menu-item-desc">خبز محشو باللحم والبهارات على المشوى</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">2.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: ساندويشات -->
+    <div class="menu-panel" id="tab-sandwiches">
+      <div class="menu-cat-title">الساندويشات</div>
+      <p style="color:rgba(245,236,215,0.45);font-size:0.72rem;margin-bottom:1rem">✱ جميع الساندويشات تُقدَّم مع البطاطا</p>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">الدونير التركي</div>
+            <div class="menu-item-desc">لحم دونير مع الصوص والخضار</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">ساندويش</span><span class="price-value">2.50</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">وجبة</span><span class="price-value">3.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">زنجر</div>
+            <div class="menu-item-desc">دجاج زنجر مقلي مقرمش</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">ساندويش</span><span class="price-value">1.75</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">وجبة</span><span class="price-value">2.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">سكالوب</div>
+            <div class="menu-item-desc">دجاج مقلي بالبقسماط مع الصوص</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">ساندويش</span><span class="price-value">1.75</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">وجبة</span><span class="price-value">2.75</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">كلاسيك برجر</div>
+            <div class="menu-item-desc">برجر لحم بقر مع الخضار والصوص</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">ساندويش</span><span class="price-value">2.50</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">وجبة</span><span class="price-value">3.50</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">كباب دريل</div>
+            <div class="menu-item-desc">كباب لحم بالخبز العربي</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">ساندويش</span><span class="price-value">2.00</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">وجبة</span><span class="price-value">3.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: بيتزا -->
+    <div class="menu-panel" id="tab-pizza">
+      <div class="menu-cat-title">البيتزا</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بيتزا لحم</div>
+            <div class="menu-item-desc">لحم مفروم، جبنة موزريلا، بهارات موصلية</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">4.25</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بيتزا دجاج</div>
+            <div class="menu-item-desc">دجاج مشوي، فطر، جبنة، صوص</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">4.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بيتزا لحم ودجاج</div>
+            <div class="menu-item-desc">مزيج اللحم والدجاج مع الجبنة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">4.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بيتزا زنجر</div>
+            <div class="menu-item-desc">دجاج زنجر مقلي فوق العجين</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">4.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بيتزا خضار</div>
+            <div class="menu-item-desc">خضار مشكلة، جبنة، صوص البندورة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">3.25</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بيتزا مكس أجبان</div>
+            <div class="menu-item-desc">مزيج أجبان متعددة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">Large</span><span class="price-value">3.25</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: حلويات -->
+    <div class="menu-panel" id="tab-sweets">
+      <div class="menu-cat-title">الحلويات العراقية</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">سويت جيلي</div>
+            <div class="menu-item-desc">حلوى الجيلي بالنكهات المتعددة</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">1.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">بنانة كراميل</div>
+            <div class="menu-item-desc">موز بصوص الكراميل الساخن</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">1.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: مشروبات -->
+    <div class="menu-panel" id="tab-drinks">
+      <div class="menu-cat-title">المشروبات الساخنة والباردة</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">شاي</div>
+            <div class="menu-item-desc">شاي عراقي بالهيل</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.25</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">لبن عيران</div>
+            <div class="menu-item-desc">لبن مخيض طازج (600 مل)</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.65</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">شربت زبيب</div>
+            <div class="menu-item-desc">مشروب الزبيب التقليدي</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-label">500 مل</span><span class="price-value">0.75</span><span class="price-currency">د.أ</span></div>
+            <div class="price-row"><span class="price-label">1500 مل</span><span class="price-value">2.00</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">مشروبات غازية</div>
+            <div class="menu-item-desc">مشروبات غازية متنوعة (330 مل)</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.40</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">ماء</div>
+            <div class="menu-item-desc">مياه معدنية (500 مل)</div>
+          </div>
+          <div class="price-group">
+            <div class="price-row"><span class="price-value">0.35</span><span class="price-currency">د.أ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tax-note">✱ جميع الأسعار بالدينار الأردني · التوصيل مباشرة من المطعم أو عبر تطبيق كريم وطلبات</p>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label">ما يقوله ضيوفنا</div>
+      <h2 class="section-title">آراء <span>عملائنا</span></h2>
+      <div class="ornament-line"><div class="ornament-line-icon">❧</div></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">أفضل لحم بعجين في عمّان! الطعم يذكّرني بجدتي في الموصل. العجينة طرية والبهارات مضبوطة بشكل رائع.</p>
+        <div class="testimonial-author">أحمد العبيدي</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">الدولمة والكبة الموصلية تحفة فنية! نكهة أصيلة وكمية وفيرة وسعر ممتاز. أنصح الجميع بتجربة رز البرياني.</p>
+        <div class="testimonial-author">سارة الجبوري</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">مطعم بيجيب نكهة الموصل الحقيقية. الخدمة سريعة والطعام دائماً طازج. شربت الزبيب لازم تجربوه!</p>
+        <div class="testimonial-author">محمد النجار</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-label">تواصل معنا</div>
+        <h2 class="section-title">زورونا <span>اليوم</span></h2>
+        <div class="ornament-line"><div class="ornament-line-icon">❧</div></div>
+        <p class="contact-desc">يسعدنا استقبالكم في مطعم لحم بعجين الموصل القديمة. للطلب والاستفسار تواصلوا معنا.</p>
+        <div class="contact-items">
+          <a href="tel:0786661077" class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-lbl">للطلب والاستفسار</div>
+              <div class="contact-val">0786661077</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-lbl">الموقع</div>
+              <div class="contact-val">عمّان · دوار الواحة</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-lbl">أوقات العمل</div>
+              <div class="contact-val">يومياً | الغداء والعشاء</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🚗</div>
+            <div>
+              <div class="contact-lbl">التوصيل</div>
+              <div class="contact-val">مباشر من المطعم · كريم · طلبات</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/almosul.rest.jo/" class="social-btn" target="_blank">📸 Instagram</a>
+          <a href="#" class="social-btn" target="_blank">👍 Facebook</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.0!2d35.895!3d31.970!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca1c7b9a24e6f%3A0x1!2z2K_ZiNin2LEg2KfZhNmI2KfYrdipIC0g2KfZhZmI2LXZhA!5e0!3m2!1sar!2sjo!4v1684240000000!5m2!1sar!2sjo"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">لحم بعجين الموصل القديمة</div>
+  <p>طعم الموصل الأصيل في قلب عمّان</p>
+  <p>© 2026 مطعم الموصل القديمة · جميع الحقوق محفوظة · عمّان – دوار الواحة</p>
+  <p style="margin-top:0.8rem;color:rgba(245,236,215,0.2)">#كلش_طيب</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+<!-- ══════════════════════ JAVASCRIPT ══════════════════════ -->
+<script>
+/* ── Navbar scroll ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  const bt = document.getElementById('backTop');
+  if (bt) bt.classList.toggle('show', window.scrollY > 400);
+});
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ── Mobile menu ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+window.closeMobile = () => mobileMenu.classList.remove('open');
+
+/* ── Menu Tabs ── */
+const tabBtns = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.menu-panel');
+function activateTab(id) {
+  panels.forEach(p => p.classList.remove('active'));
+  const p = document.getElementById('tab-' + id);
+  if (p) p.classList.add('active');
+  tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+}
+tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+activateTab('baajeen');
+
+/* ── Reveal on scroll ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Canvas: Islamic geometric particles ── */
+(function() {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Create particles: stars + dots
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.5 + 0.3,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: (Math.random() - 0.5) * 0.2,
+      alpha: Math.random() * 0.6 + 0.2,
+      type: Math.random() > 0.7 ? 'star' : 'dot',
+      size: Math.random() * 6 + 3,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.005,
+    });
+  }
+
+  function drawStar(ctx, cx, cy, pts, outer, inner, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < pts * 2; i++) {
+      const r = i % 2 === 0 ? outer : inner;
+      const a = (i * Math.PI) / pts + rot;
+      if (i === 0) ctx.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+      else ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+    }
+    ctx.closePath();
+  }
+
+  // Islamic geometric patterns (static, drawn once as grid)
+  function drawGeometricBg() {
+    const step = 80;
+    ctx.strokeStyle = 'rgba(201,146,42,0.08)';
+    ctx.lineWidth = 0.5;
+    for (let x = 0; x < w + step; x += step) {
+      for (let y = 0; y < h + step; y += step) {
+        // 8-pointed star pattern
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4;
+          const r1 = 18, r2 = 10;
+          const rx = i % 2 === 0 ? r1 : r2;
+          const px = x + rx * Math.cos(a);
+          const py = y + rx * Math.sin(a);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    drawGeometricBg();
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      if (p.type === 'star') {
+        ctx.fillStyle = '#c9922a';
+        drawStar(ctx, p.x, p.y, 6, p.size, p.size * 0.45, p.rot);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#e8b84b';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ── DOM particles (floating embers) ── */
+(function() {
+  const container = document.getElementById('particles');
+  const colors = ['#c9922a','#e8b84b','#f5d78e','#a93200'];
+  function spawnParticle() {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    el.style.cssText = `
+      width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*6+4}s;
+      animation-delay:${Math.random()*4}s;
+      box-shadow:0 0 6px currentColor;
+    `;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+  }
+  setInterval(spawnParticle, 600);
+  for (let i = 0; i < 8; i++) setTimeout(spawnParticle, i * 200);
+})();
+</script>
+</body>
+</html>
